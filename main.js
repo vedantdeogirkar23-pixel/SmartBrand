@@ -23,7 +23,7 @@ const PHONE_CATALOGUE = [
     price: 10999,
     mrp: 14999,
     emi: "₹999/mo (0% EMI)",
-    image: "assets/phones/realme-narzo-70x.svg",
+    image: "phones/realme-narzo-70x.svg",
     chips: ["120Hz Display", "Dimensity 6100+", "45W SUPERVOOC", "50MP AI Cam"],
     badge: "Budget 5G",
     catClass: "cat-budget"
@@ -38,7 +38,7 @@ const PHONE_CATALOGUE = [
     price: 11999,
     mrp: 15999,
     emi: "₹1,049/mo (0% EMI)",
-    image: "assets/phones/samsung-galaxy-m15.svg",
+    image: "phones/samsung-galaxy-m15.svg",
     chips: ["6000mAh Battery", "Super AMOLED 90Hz", "50MP Triple Cam", "Knox Security"],
     badge: "Monster Battery",
     catClass: "cat-budget"
@@ -53,7 +53,7 @@ const PHONE_CATALOGUE = [
     price: 12499,
     mrp: 16999,
     emi: "₹1,099/mo (0% EMI)",
-    image: "assets/phones/redmi-13-5g.jpg",
+    image: "phones/redmi-13-5g.jpg",
     chips: ["108MP Pro Cam", "Snapdragon 4 Gen 2", "120Hz FHD+", "33W Fast Turbo"],
     badge: "Top Seller",
     catClass: "cat-budget"
@@ -68,7 +68,7 @@ const PHONE_CATALOGUE = [
     price: 13999,
     mrp: 17999,
     emi: "₹1,249/mo (0% EMI)",
-    image: "assets/phones/moto-g64-5g.svg",
+    image: "phones/moto-g64-5g.svg",
     chips: ["Dimensity 7025", "6000mAh Battery", "50MP OIS Camera", "Clean Android 14"],
     badge: "Clean OS",
     catClass: "cat-budget"
@@ -83,7 +83,7 @@ const PHONE_CATALOGUE = [
     price: 14999,
     mrp: 19999,
     emi: "₹1,349/mo (0% EMI)",
-    image: "assets/phones/poco-x6-neo.svg",
+    image: "phones/poco-x6-neo.svg",
     chips: ["120Hz AMOLED", "108MP Dual Cam", "Gorilla Glass 5", "Slim 7.69mm"],
     badge: "Bezel-Less",
     catClass: "cat-budget"
@@ -100,7 +100,7 @@ const PHONE_CATALOGUE = [
     price: 27999,
     mrp: 29999,
     emi: "₹2,333/mo (0% EMI)",
-    image: "assets/phones/nothing-phone-2a.jpg",
+    image: "phones/nothing-phone-2a.jpg",
     chips: ["Glyph Interface", "Dimensity 7350 Pro", "Dual 50MP OIS", "Nothing OS 2.6"],
     badge: "Iconic Design",
     catClass: "cat-midrange"
@@ -115,7 +115,7 @@ const PHONE_CATALOGUE = [
     price: 29999,
     mrp: 32999,
     emi: "₹2,499/mo (0% EMI)",
-    image: "assets/phones/oneplus-nord-4.jpg",
+    image: "phones/oneplus-nord-4.jpg",
     chips: ["Metal Unibody", "Snapdragon 7+ Gen 3", "100W SUPERVOOC", "5500mAh"],
     badge: "Metal Flagship",
     catClass: "cat-midrange"
@@ -130,7 +130,7 @@ const PHONE_CATALOGUE = [
     price: 34999,
     mrp: 39999,
     emi: "₹2,916/mo (0% EMI)",
-    image: "assets/phones/iqoo-neo-9-pro.jpg",
+    image: "phones/iqoo-neo-9-pro.jpg",
     chips: ["Snapdragon 8 Gen 2", "120W FlashCharge", "Sony IMX920 50MP", "144Hz AMOLED"],
     badge: "Gaming Beast",
     catClass: "cat-midrange"
@@ -145,7 +145,7 @@ const PHONE_CATALOGUE = [
     price: 39999,
     mrp: 46999,
     emi: "₹3,333/mo (0% EMI)",
-    image: "assets/phones/vivo-v30-pro.jpg",
+    image: "phones/vivo-v30-pro.jpg",
     chips: ["ZEISS Optics", "Studio Aura Light", "Dimensity 8200", "80W FlashCharge"],
     badge: "ZEISS Camera",
     catClass: "cat-midrange"
@@ -162,7 +162,7 @@ const PHONE_CATALOGUE = [
     price: 52999,
     mrp: 59999,
     emi: "₹2,499/mo (0% EMI)",
-    image: "assets/phones/iqoo-12.jpg",
+    image: "phones/iqoo-12.jpg",
     chips: ["Snapdragon 8 Gen 3", "Supercomputing Q1", "64MP Periscope Zoom", "120W"],
     badge: "Flagship Killer",
     catClass: "cat-premium"
@@ -177,7 +177,7 @@ const PHONE_CATALOGUE = [
     price: 64999,
     mrp: 69999,
     emi: "₹2,999/mo (0% EMI)",
-    image: "assets/phones/oneplus-12.jpg",
+    image: "phones/oneplus-12.jpg",
     chips: ["Snapdragon 8 Gen 3", "4th Gen Hasselblad", "100W Wired + 50W AIRVOOC", "2K 120Hz ProXDR"],
     badge: "Hasselblad 4K",
     catClass: "cat-premium"
@@ -192,7 +192,7 @@ const PHONE_CATALOGUE = [
     price: 65999,
     mrp: 79900,
     emi: "₹2,999/mo (0% EMI)",
-    image: "assets/phones/apple-iphone-15.jpg",
+    image: "phones/apple-iphone-15.jpg",
     chips: ["Dynamic Island", "48MP Main Camera", "A16 Bionic Silicon", "USB-C Port"],
     badge: "Apple Value",
     catClass: "cat-premium"
@@ -207,7 +207,7 @@ const PHONE_CATALOGUE = [
     price: 69999,
     mrp: 79999,
     emi: "₹3,199/mo (0% EMI)",
-    image: "assets/phones/xiaomi-14.jpg",
+    image: "phones/xiaomi-14.jpg",
     chips: ["Leica Summilux Optics", "Snapdragon 8 Gen 3", "Compact 6.36\" 120Hz", "90W HyperCharge"],
     badge: "Leica Optics",
     catClass: "cat-premium"
@@ -224,7 +224,7 @@ const PHONE_CATALOGUE = [
     price: 124999,
     mrp: 132999,
     emi: "₹5,499/mo (0% EMI)",
-    image: "assets/phones/google-pixel-9-pro-xl.jpg",
+    image: "phones/google-pixel-9-pro-xl.jpg",
     chips: ["Google Tensor G4", "Gemini Nano On-Device AI", "50MP Triple Camera", "Super Res 30x"],
     badge: "Gemini Nano AI",
     catClass: "cat-ultra"
@@ -239,7 +239,7 @@ const PHONE_CATALOGUE = [
     price: 129999,
     mrp: 139999,
     emi: "₹5,899/mo (0% EMI)",
-    image: "assets/phones/samsung-galaxy-s24-ultra.jpg",
+    image: "phones/samsung-galaxy-s24-ultra.jpg",
     chips: ["Titanium Chassis", "200MP Quad Telephoto", "Built-In S-Pen", "Galaxy AI Suite"],
     badge: "Galaxy AI",
     catClass: "cat-ultra"
@@ -254,7 +254,7 @@ const PHONE_CATALOGUE = [
     price: 144900,
     mrp: 154900,
     emi: "₹6,499/mo (0% EMI)",
-    image: "assets/phones/apple-iphone-16-pro-max.jpg",
+    image: "phones/apple-iphone-16-pro-max.jpg",
     chips: ["Grade 5 Titanium", "A18 Pro 3nm Silicon", "4K 120fps Dolby Studio", "Camera Control Key"],
     badge: "Ultra Flagship",
     catClass: "cat-ultra"
@@ -269,7 +269,7 @@ const PHONE_CATALOGUE = [
     price: 154999,
     mrp: 164999,
     emi: "₹6,899/mo (0% EMI)",
-    image: "assets/phones/samsung-galaxy-z-fold6.jpg",
+    image: "phones/samsung-galaxy-z-fold6.jpg",
     chips: ["7.6\" Dynamic AMOLED 2X", "Armor Aluminum Hinge", "Snapdragon 8 Gen 3", "Dual Flex Mode"],
     badge: "Next-Gen Fold",
     catClass: "cat-ultra"
@@ -290,6 +290,46 @@ document.addEventListener("DOMContentLoaded", () => {
 // Format Indian Rupee Currency with standard lakhs commas
 function formatINR(number) {
   return new Intl.NumberFormat('en-IN').format(number);
+}
+
+// Robust Product Image Fallback Handler (Prevents Broken Image Icons & Alt Text Spill)
+function handleCardImageError(imgEl, phoneId, phoneName, brand) {
+  if (!imgEl) return;
+  const wrapper = imgEl.parentElement;
+  
+  const step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
+  const paths = [
+    `phones/${phoneId}.jpg`,
+    `phones/${phoneId}.svg`,
+    `assets/phones/${phoneId}.jpg`,
+    `assets/phones/${phoneId}.svg`,
+    `${phoneId}.jpg`,
+    `${phoneId}.svg`
+  ];
+
+  if (step < paths.length) {
+    imgEl.setAttribute('data-step', step + 1);
+    imgEl.src = paths[step];
+    return;
+  }
+
+  // If file loading fails completely, inject professional brand placeholder (NO broken icon, NO exposed alt text)
+  if (wrapper) {
+    wrapper.innerHTML = `
+      <div class="card-img-placeholder">
+        <span class="placeholder-brand-badge">${brand || 'SMARTZONE'}</span>
+        <i class="fa-solid fa-mobile-screen-button placeholder-phone-icon"></i>
+        <span class="placeholder-phone-name">${phoneName || 'Smartphone'}</span>
+        <span class="placeholder-stock-tag"><i class="fa-solid fa-circle-check"></i> Authentic Sealed Stock</span>
+      </div>
+    `;
+  }
+}
+
+function handleCartImageError(imgEl, phoneId) {
+  if (!imgEl) return;
+  imgEl.onerror = null;
+  imgEl.src = 'assets/logo.svg';
 }
 
 // =============================================================================
@@ -318,6 +358,7 @@ function renderPhoneCatalog(filterKey = "all") {
     const discount = phone.mrp - phone.price;
     const chipsHtml = phone.chips.map(c => `<span class="f-chip">${c}</span>`).join("");
     const waText = encodeURIComponent(`Hi Meet Ajay Deogirkar, I want to reserve ${phone.name} (${phone.variant}) at ₹${formatINR(phone.price)} from SmartZone.`);
+    const safeName = phone.name.replace(/'/g, "\\'");
 
     return `
       <article class="catalog-phone-card" data-id="${phone.id}" style="animation-delay: ${idx * 0.05}s;">
@@ -326,12 +367,12 @@ function renderPhoneCatalog(filterKey = "all") {
           <span class="discount-badge">SAVE ₹${formatINR(discount)}</span>
         </div>
 
-        <div class="card-img-wrapper">
+        <div class="card-img-wrapper" id="img-wrapper-${phone.id}">
           <img 
             src="${phone.image}" 
-            alt="${phone.name} product photo" 
+            alt="${phone.name}" 
             loading="lazy"
-            onerror="this.onerror=null; this.src='assets/phones/realme-narzo-70x.svg';"
+            onerror="handleCardImageError(this, '${phone.id}', '${safeName}', '${phone.brand}')"
           >
         </div>
 
@@ -873,3 +914,222 @@ function initScrollProgress() {
     bar.style.width = `${progress}%`;
   });
 }
+
+// =============================================================================
+// 9. REALITY PHONE SOCIAL MEDIA VIDEO SIMULATOR CONTROLS
+// =============================================================================
+function switchSocialPlatform(platformKey, videoSrc, videoTitle, badgeText, btnElement) {
+  const views = {
+    instagram: document.getElementById("view-instagram"),
+    youtube: document.getElementById("view-youtube"),
+    facebook: document.getElementById("view-facebook"),
+    whatsapp: document.getElementById("view-whatsapp")
+  };
+
+  // Switch overlay views
+  Object.keys(views).forEach(k => {
+    if (views[k]) {
+      views[k].style.display = (k === platformKey) ? "block" : "none";
+    }
+  });
+
+  // Update tabs
+  document.querySelectorAll(".social-tab-btn").forEach(b => b.classList.remove("active"));
+  if (btnElement) btnElement.classList.add("active");
+
+  // Update deck metadata
+  const deckTitle = document.getElementById("deck-video-title");
+  const deckPlatform = document.getElementById("deck-platform-label");
+  if (deckTitle) deckTitle.textContent = videoTitle;
+  if (deckPlatform) deckPlatform.textContent = badgeText;
+
+  // Switch video source
+  const video = document.getElementById("reality-active-video");
+  if (video && videoSrc) {
+    video.pause();
+    video.src = videoSrc;
+    video.load();
+    video.play().catch(() => {});
+  }
+}
+
+function switchMainVideoTrack(videoSrc, title, platform, desc, btnElement) {
+  const video = document.getElementById("reality-active-video");
+  const deckTitle = document.getElementById("deck-video-title");
+  const deckPlatform = document.getElementById("deck-platform-label");
+  const deckDesc = document.getElementById("deck-video-desc");
+
+  document.querySelectorAll(".playlist-chip-btn").forEach(b => b.classList.remove("active"));
+  if (btnElement) btnElement.classList.add("active");
+
+  if (deckTitle) deckTitle.textContent = title;
+  if (deckPlatform) deckPlatform.textContent = platform;
+  if (deckDesc) deckDesc.textContent = desc;
+
+  if (video) {
+    video.pause();
+    video.src = videoSrc;
+    video.load();
+    video.play().catch(() => {});
+  }
+}
+
+function toggleRealityPhoneAudio() {
+  const video = document.getElementById("reality-active-video");
+  const icon = document.getElementById("reality-audio-icon");
+  const text = document.getElementById("reality-audio-text");
+  const waveBars = document.getElementById("island-wave-bars");
+
+  if (!video) return;
+
+  if (video.muted) {
+    video.muted = false;
+    if (icon) icon.className = "fa-solid fa-volume-high";
+    if (text) text.textContent = "Mute Audio";
+    if (waveBars) waveBars.style.opacity = "1";
+    showToastNotification("Audio unmuted 🔊");
+  } else {
+    video.muted = true;
+    if (icon) icon.className = "fa-solid fa-volume-xmark";
+    if (text) text.textContent = "Unmute Audio";
+    if (waveBars) waveBars.style.opacity = "0.4";
+    showToastNotification("Audio muted 🔇");
+  }
+}
+
+function toggleRealityPhonePlay() {
+  const video = document.getElementById("reality-active-video");
+  const icon = document.getElementById("reality-play-icon");
+  const text = document.getElementById("reality-play-text");
+
+  if (!video) return;
+
+  if (video.paused) {
+    video.play();
+    if (icon) icon.className = "fa-solid fa-pause";
+    if (text) text.textContent = "Pause";
+  } else {
+    video.pause();
+    if (icon) icon.className = "fa-solid fa-play";
+    if (text) text.textContent = "Play";
+  }
+}
+
+let reelLikes = 48900;
+let isReelLiked = false;
+function incrementReelLikes() {
+  const likesVal = document.getElementById("ig-likes-val");
+  const heartBtn = document.getElementById("ig-heart-btn");
+  if (!likesVal) return;
+
+  if (!isReelLiked) {
+    reelLikes += 1;
+    isReelLiked = true;
+    if (heartBtn) heartBtn.style.transform = "scale(1.3)";
+    setTimeout(() => { if (heartBtn) heartBtn.style.transform = "scale(1)"; }, 200);
+    showToastNotification("Liked Instagram Reel! ❤️");
+  } else {
+    reelLikes -= 1;
+    isReelLiked = false;
+  }
+
+  likesVal.textContent = (reelLikes / 1000).toFixed(1) + "K";
+}
+
+function copyMasterCoupon(code = "RAKHI5000") {
+  navigator.clipboard.writeText(code).then(() => {
+    showToastNotification(`Coupon "${code}" copied! Extra savings unlocked 🎉`);
+  }).catch(() => {
+    showToastNotification(`Use code: ${code}`);
+  });
+}
+
+// =============================================================================
+// 10. FESTIVAL LIVE COUNTDOWN TIMER & SCROLL REVEAL EFFECTS
+// =============================================================================
+function initFestivalCountdown() {
+  let targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + 2);
+  targetDate.setHours(targetDate.getHours() + 14);
+  targetDate.setMinutes(targetDate.getMinutes() + 36);
+
+  const daysEl = document.getElementById("cnt-days");
+  const hoursEl = document.getElementById("cnt-hours");
+  const minsEl = document.getElementById("cnt-mins");
+  const secsEl = document.getElementById("cnt-secs");
+
+  function updateClock() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) return;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    if (daysEl) daysEl.textContent = String(days).padStart(2, "0");
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+    if (minsEl) minsEl.textContent = String(minutes).padStart(2, "0");
+    if (secsEl) secsEl.textContent = String(seconds).padStart(2, "0");
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
+function initScrollRevealObserver() {
+  const revealElements = document.querySelectorAll(".catalog-phone-card, .festive-deal-card, .chapter-card, .store-header-box, .section-title-header");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("scroll-revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealElements.forEach(el => observer.observe(el));
+}
+
+// =============================================================================
+// 11. GLOBAL INITIALIZATION & NAV HIGHLIGHT
+// =============================================================================
+function initNavScrollHighlight() {
+  const sections = document.querySelectorAll("section[id], main[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  window.addEventListener("scroll", () => {
+    let currentId = "";
+    const scrollPos = window.scrollY + 140;
+
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      if (scrollPos >= top && scrollPos < top + height) {
+        currentId = sec.getAttribute("id");
+      }
+    });
+
+    if (currentId) {
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${currentId}`) {
+          link.classList.add("active");
+        }
+      });
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderPhoneCatalog === "function") renderPhoneCatalog("all");
+  initStatsObserver();
+  init3DPhoneStudio();
+  initMobileNavigation();
+  initScrollProgress();
+  initFestivalCountdown();
+  initNavScrollHighlight();
+  initScrollRevealObserver();
+});
