@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="realmeGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f3e2b"/>
+      <stop offset="50%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+    <radialGradient id="dialGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#0f3e2b"/>
+      <stop offset="100%" stop-color="#022c1b"/>
+    </radialGradient>
+    <linearGradient id="lensRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="phoneShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="20" stdDeviation="25" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+
+  <!-- Front View -->
+  <g filter="url(#phoneShadow)" transform="translate(70, 60)">
+    <!-- Chassis & Screen -->
+    <rect x="0" y="0" width="210" height="440" rx="32" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+    <rect x="6" y="6" width="198" height="428" rx="26" fill="#000"/>
+    <!-- Screen Wallpaper -->
+    <rect x="10" y="10" width="190" height="420" rx="22" fill="#042f2e"/>
+    <circle cx="105" cy="200" r="80" fill="#10b981" opacity="0.6" filter="blur(20px)"/>
+    <path d="M20 300 Q105 180 190 350 L190 430 L10 430 Z" fill="#064e3b"/>
+    <!-- Center Punch Hole Camera -->
+    <circle cx="105" cy="28" r="6" fill="#000" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="105" cy="28" r="2.5" fill="#0284c7"/>
+    <!-- Time & 5G HUD -->
+    <text x="105" y="90" fill="#fff" font-family="'Inter', sans-serif" font-size="28" font-weight="700" text-anchor="middle">10:09</text>
+    <text x="105" y="115" fill="#a7f3d0" font-family="'Inter', sans-serif" font-size="12" font-weight="600" text-anchor="middle">Realme Narzo 70x 5G</text>
+    <text x="105" y="380" fill="#6ee7b7" font-family="'Inter', sans-serif" font-size="13" font-weight="700" text-anchor="middle">45W SUPERVOOC • 120Hz</text>
+  </g>
+
+  <!-- Back Angled View -->
+  <g filter="url(#phoneShadow)" transform="translate(310, 60)">
+    <!-- Back Body Forest Green -->
+    <rect x="0" y="0" width="210" height="440" rx="32" fill="url(#realmeGreen)" stroke="#166534" stroke-width="3"/>
+    <!-- Subtle Brush Line Texture -->
+    <line x1="105" y1="0" x2="105" y2="440" stroke="#22c55e" stroke-width="1" opacity="0.2"/>
+    
+    <!-- Large Circular Centered Camera Dial -->
+    <circle cx="105" cy="130" r="58" fill="url(#dialGrad)" stroke="url(#lensRing)" stroke-width="4"/>
+    <circle cx="105" cy="130" r="54" fill="#052e16" stroke="#22c55e" stroke-width="1" opacity="0.6"/>
+    
+    <!-- 4 Camera/Flash Cutouts -->
+    <circle cx="85" cy="115" r="14" fill="#000" stroke="url(#lensRing)" stroke-width="2.5"/>
+    <circle cx="85" cy="115" r="6" fill="#0284c7"/>
+    <circle cx="125" cy="115" r="14" fill="#000" stroke="url(#lensRing)" stroke-width="2.5"/>
+    <circle cx="125" cy="115" r="6" fill="#0284c7"/>
+    <circle cx="85" cy="148" r="14" fill="#000" stroke="url(#lensRing)" stroke-width="2.5"/>
+    <circle cx="85" cy="148" r="6" fill="#0284c7"/>
+    <circle cx="125" cy="148" r="10" fill="#fef08a" stroke="url(#lensRing)" stroke-width="2"/>
+
+    <!-- Dial Text -->
+    <text x="105" y="208" fill="#86efac" font-family="'Inter', sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="1">50MP AI CAMERA</text>
+
+    <!-- Realme / Narzo Logo -->
+    <text x="105" y="390" fill="#f0fdf4" font-family="'Inter', sans-serif" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="3">narzo</text>
+    <text x="105" y="406" fill="#86efac" font-family="'Inter', sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="1">BY REALME</text>
+  </g>
+</svg>
