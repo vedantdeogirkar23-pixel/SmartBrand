@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Bang 3D Studio — Interactive iPhone 16 Pro 3D Experience & VIP Form</title>
+  <meta name="description" content="Explore the next-generation Apple iPhone 16 Pro Max in real-time 3D WebGL. Exploded view, titanium finish customizer, 360-degree rotation, and VIP reservation form by Meet Ajay Deogirkar.">
+
+  <!-- Google Fonts: Syne, Outfit, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Three.js & OrbitControls from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- 3D Studio Stylesheet -->
+  <link rel="stylesheet" href="3d-studio.css">
+</head>
+<body class="studio-body">
+
+  <!-- Top Creator Bar -->
+  <div class="creator-top-bar">
+    <div class="creator-info-left">
+      <span class="creator-badge-pill"><i class="fa-solid fa-graduation-cap"></i> COLLEGE TAE-I PROJECT</span>
+      <span>Lead Strategist & Designer: <strong class="creator-name-highlight">Meet Ajay Deogirkar</strong></span>
+    </div>
+    <div class="creator-info-right">
+      <a href="tel:8261853124" class="creator-contact-link"><i class="fa-solid fa-phone"></i> +91 8261853124</a>
+      <a href="https://wa.me/918261853124?text=Hello%20Meet%20Ajay%20Deogirkar,%20I%20am%20exploring%20your%203D%20Studio%20Project" target="_blank" class="creator-contact-link" style="background: rgba(37, 211, 102, 0.15); border-color: rgba(37, 211, 102, 0.35); color: #86EFAC;">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp: 8261853124
+      </a>
+    </div>
+  </div>
+
+  <!-- Studio Main Navigation Header -->
+  <header class="studio-header">
+    <a href="index.html" class="studio-brand">
+      <div class="brand-gem"><i class="fa-solid fa-cube"></i></div>
+      <div>
+        <span class="brand-title">BIG BANG</span>
+        <span class="brand-subtitle">3D INTERACTIVE LAB</span>
+      </div>
+    </a>
+
+    <div class="studio-header-center">
+      <span class="hud-status-badge"><span class="pulse-dot"></span> 3D REAL-TIME PBR ENGINE ACTIVE</span>
+      <span class="fps-counter" id="fps-display">60 FPS • WebGL 2.0</span>
+    </div>
+
+    <div class="studio-header-actions">
+      <a href="index.html" class="btn-return-home"><i class="fa-solid fa-arrow-left"></i> Back to Main Showroom</a>
+      <button class="btn-vip-form-trigger" onclick="toggleVipForm()"><i class="fa-solid fa-envelope-open-text"></i> VIP Booking Form</button>
+    </div>
+  </header>
+
+  <!-- Fullscreen 3D Canvas Container -->
+  <div id="canvas3d-container" class="canvas3d-wrapper">
+    <canvas id="studio-webgl-canvas"></canvas>
+    
+    <!-- 3D Orbit Helper Overlay -->
+    <div class="orbit-hint-pill" id="orbit-hint">
+      <i class="fa-solid fa-hand-pointer"></i> Drag to rotate 360° • Scroll to zoom • Pinch on mobile
+    </div>
+
+    <!-- Active 3D Finish Indicator Overlay -->
+    <div class="finish-hud-indicator">
+      <div class="finish-hud-badge" id="hud-finish-name">DESERT TITANIUM</div>
+      <div class="finish-hud-specs">Grade 5 Titanium • A18 Pro 3nm Silicon • Ceramic Shield 2.0</div>
+    </div>
+  </div>
+
+  <!-- Left 3D Controls Sidebar -->
+  <aside class="studio-sidebar-left">
+    
+    <!-- 3D View Modes Panel -->
+    <div class="studio-panel-card">
+      <div class="panel-header"><i class="fa-solid fa-layer-group"></i> 3D VIEW MODES</div>
+      <div class="view-mode-buttons">
+        <button class="mode-btn active" id="btn-mode-standard" onclick="set3DViewMode('standard')">
+          <i class="fa-solid fa-mobile-screen"></i> Standard Showroom
+        </button>
+        <button class="mode-btn" id="btn-mode-exploded" onclick="set3DViewMode('exploded')">
+          <i class="fa-solid fa-arrows-split-up-and-left"></i> 3D Exploded View
+        </button>
+        <button class="mode-btn" id="btn-mode-xray" onclick="set3DViewMode('xray')">
+          <i class="fa-solid fa-atom"></i> Cyber X-Ray / Wireframe
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Titanium Finishes Customizer -->
+    <div class="studio-panel-card">
+      <div class="panel-header"><i class="fa-solid fa-palette"></i> TITANIUM FINISHES</div>
+      <div class="color-swatches-grid">
+        <button class="swatch-btn active" data-color="desert" onclick="set3DTitaniumColor('desert', this)">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #E5C39C 0%, #C49F75 100%);"></span>
+          <span class="swatch-text">Desert Titanium</span>
+        </button>
+        <button class="swatch-btn" data-color="natural" onclick="set3DTitaniumColor('natural', this)">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #B5B2AB 0%, #8C8982 100%);"></span>
+          <span class="swatch-text">Natural Titanium</span>
+        </button>
+        <button class="swatch-btn" data-color="white" onclick="set3DTitaniumColor('white', this)">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #F5F5F7 0%, #D2D2D7 100%);"></span>
+          <span class="swatch-text">White Titanium</span>
+        </button>
+        <button class="swatch-btn" data-color="black" onclick="set3DTitaniumColor('black', this)">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #3C3B3F 0%, #1A1A1C 100%);"></span>
+          <span class="swatch-text">Black Titanium</span>
+        </button>
+        <button class="swatch-btn" data-color="emerald" onclick="set3DTitaniumColor('emerald', this)">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #059669 0%, #064E3B 100%);"></span>
+          <span class="swatch-text">Cyber Emerald</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Studio Lighting Environment -->
+    <div class="studio-panel-card">
+      <div class="panel-header"><i class="fa-solid fa-sun"></i> LIGHTING ENVIRONMENT</div>
+      <div class="lighting-presets">
+        <button class="light-btn active" onclick="set3DLighting('gold', this)"><i class="fa-solid fa-gem"></i> Luxury Gold</button>
+        <button class="light-btn" onclick="set3DLighting('cyber', this)"><i class="fa-solid fa-bolt"></i> Cyber Cyan</button>
+        <button class="light-btn" onclick="set3DLighting('studio', this)"><i class="fa-solid fa-camera"></i> Pure Studio</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Right Interactive Floating Form Panel ("Building Form Starting") -->
+  <aside class="studio-form-drawer" id="vip-form-drawer">
+    <div class="form-drawer-card">
+      
+      <div class="form-drawer-header">
+        <div>
+          <span class="form-badge"><i class="fa-solid fa-crown"></i> VIP CONCIERGE DESK</span>
+          <h3 class="form-title">Pre-Order & Lounge Booking</h3>
+        </div>
+        <button class="form-close-btn" onclick="toggleVipForm()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <p class="form-subtitle">Direct VIP allocation by Lead Strategist <strong>Meet Ajay Deogirkar</strong>. Free 30-min data transfer & 18% Corporate GST invoice.</p>
+
+      <form id="luxury-inquiry-form" onsubmit="handleVipFormSubmit(event)">
+        
+        <!-- Field 1: Smartphone Selection -->
+        <div class="form-field-group">
+          <label class="form-label"><i class="fa-solid fa-mobile"></i> Selected Smartphone</label>
+          <select class="form-select" id="form-phone-model" onchange="recalculateFormPricing()">
+            <option value="iphone-16-pro-max" selected>Apple iPhone 16 Pro Max (A18 Pro • Desert Titanium) — ₹1,44,900</option>
+            <option value="samsung-s24-ultra">Samsung Galaxy S24 Ultra (Galaxy AI • Titanium Gray) — ₹1,29,999</option>
+            <option value="pixel-9-pro-xl">Google Pixel 9 Pro XL (Gemini Live • Obsidian) — ₹1,24,999</option>
+            <option value="oneplus-12">OnePlus 12 (5G) (Hasselblad • Silky Black) — ₹64,999</option>
+            <option value="xiaomi-14-ultra">Xiaomi 14 Ultra (Leica Summilux • White Leather) — ₹99,999</option>
+            <option value="nothing-phone-2">Nothing Phone (2) (Glyph Interface • Dark Gray) — ₹39,999</option>
+            <option value="vivo-x100-pro">Vivo X100 Pro (ZEISS APO • Asteroid Black) — ₹89,999</option>
+            <option value="samsung-z-fold-6">Samsung Galaxy Z Fold6 (Dual AMOLED • Silver Shadow) — ₹1,64,999</option>
+          </select>
+        </div>
+
+        <!-- Field 2: Storage Variant & Color -->
+        <div class="form-row-two">
+          <div class="form-field-group">
+            <label class="form-label"><i class="fa-solid fa-hard-drive"></i> Storage Capacity</label>
+            <select class="form-select" id="form-storage-tier" onchange="recalculateFormPricing()">
+              <option value="256gb" selected>256 GB (Standard)</option>
+              <option value="512gb">512 GB (+₹20,000)</option>
+              <option value="1tb">1 TB Pro Max (+₹40,000)</option>
+            </select>
+          </div>
+          <div class="form-field-group">
+            <label class="form-label"><i class="fa-solid fa-palette"></i> Titanium Color</label>
+            <select class="form-select" id="form-color-choice">
+              <option value="Desert Titanium" selected>Desert Titanium</option>
+              <option value="Natural Titanium">Natural Titanium</option>
+              <option value="White Titanium">White Titanium</option>
+              <option value="Black Titanium">Black Titanium</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Field 3: VIP Lounge City -->
+        <div class="form-field-group">
+          <label class="form-label"><i class="fa-solid fa-location-dot"></i> Select VIP Lounge / Delivery City</label>
+          <select class="form-select" id="form-lounge-city">
+            <option value="Mumbai BKC Galleria" selected>Mumbai — Bandra Kurla Complex (BKC) Flagship Lounge</option>
+            <option value="Bengaluru Indiranagar">Bengaluru — 100ft Road Indiranagar Tech Lounge</option>
+            <option value="Delhi Connaught Place">Delhi NCR — Connaught Place (CP) Heritage Lounge</option>
+            <option value="Hyderabad Jubilee Hills">Hyderabad — Jubilee Hills Experience Center</option>
+            <option value="Pune Koregaon Park">Pune — Koregaon Park Galleria</option>
+            <option value="Hyperlocal Courier">Pan-India Insured 24-Hour VIP Armored Courier</option>
+          </select>
+        </div>
+
+        <!-- Field 4: Customer Details -->
+        <div class="form-row-two">
+          <div class="form-field-group">
+            <label class="form-label"><i class="fa-solid fa-user"></i> Full Name *</label>
+            <input type="text" class="form-input" id="form-client-name" placeholder="e.g. Rahul Sharma" required>
+          </div>
+          <div class="form-field-group">
+            <label class="form-label"><i class="fa-solid fa-phone"></i> Mobile / WhatsApp *</label>
+            <input type="tel" class="form-input" id="form-client-phone" placeholder="e.g. 9820123456" required>
+          </div>
+        </div>
+
+        <!-- Live Real-Time Cost & GST Breakdown Ticker -->
+        <div class="pricing-summary-card">
+          <div class="summary-row">
+            <span>Net Price (Excl. Tax):</span>
+            <strong id="summary-net-price">₹1,22,797</strong>
+          </div>
+          <div class="summary-row">
+            <span>18% Corporate GST (ITC Claimable):</span>
+            <span class="gst-tag" id="summary-gst-tax">+₹22,103</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Payable:</span>
+            <strong class="total-price-text" id="summary-total-payable">₹1,44,900</strong>
+          </div>
+          <div class="emi-estimate-bar" id="summary-emi-text">
+            <i class="fa-solid fa-credit-card"></i> 0% No-Cost EMI: <strong>₹6,038/mo</strong> for 24 months
+          </div>
+        </div>
+
+        <!-- Submit Button: Direct WhatsApp Routing -->
+        <button type="submit" class="btn-form-submit">
+          <i class="fa-brands fa-whatsapp"></i> Confirm VIP Reservation via WhatsApp
+        </button>
+
+        <div class="form-security-note">
+          <i class="fa-solid fa-shield-halved"></i> 100% Genuine Sealed Stock • Meet Ajay Deogirkar (+91 8261853124)
+        </div>
+
+      </form>
+
+    </div>
+  </aside>
+
+  <!-- Bottom Interactive 3D Control Bar -->
+  <div class="studio-bottom-bar">
+    <div class="bottom-controls-group">
+      <button class="anim-control-btn" id="btn-toggle-spin" onclick="toggle3DAutoRotate()">
+        <i class="fa-solid fa-rotate"></i> <span id="spin-btn-text">Pause Auto-Rotate</span>
+      </button>
+      <button class="anim-control-btn" id="btn-camera-reset" onclick="reset3DCamera()">
+        <i class="fa-solid fa-arrows-to-circle"></i> Reset View
+      </button>
+      <button class="anim-control-btn" id="btn-toggle-wire" onclick="toggle3DWireframe()">
+        <i class="fa-solid fa-border-none"></i> Wireframe Grid
+      </button>
+    </div>
+
+    <div class="bottom-action-group">
+      <button class="btn-toggle-drawer" onclick="toggleVipForm()">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Book Now / Get Instant GST Quote
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- 3D Studio Main Script -->
+  <script src="3d-studio.js"></script>
+</body>
+</html>
