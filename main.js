@@ -357,7 +357,7 @@ function renderPhoneCatalog(filterKey = "all") {
   container.innerHTML = filtered.map((phone, idx) => {
     const discount = phone.mrp - phone.price;
     const chipsHtml = phone.chips.map(c => `<span class="f-chip">${c}</span>`).join("");
-    const waText = encodeURIComponent(`Hi Meet Ajay Deogirkar, I want to reserve ${phone.name} (${phone.variant}) at ₹${formatINR(phone.price)} from SmartZone.`);
+    const waText = encodeURIComponent(`Hi Meet Ajay Deogirkar, I want to reserve ${phone.name} (${phone.variant}) at ₹${formatINR(phone.price)} from Croma - Nagpur (Tajshree Sai, Ajni Square).`);
     const safeName = phone.name.replace(/'/g, "\\'");
 
     return `
@@ -574,7 +574,7 @@ function checkoutCartViaWhatsApp() {
     itemsText += `%0A${index + 1}. ${encodeURIComponent(item.name)} (Qty: ${item.qty}) - ₹${formatINR(itemTotal)}`;
   });
 
-  const msg = `Hi Meet Ajay Deogirkar,%0A%0AI want to place an order from SmartZone Mobile Store:%0A${itemsText}%0A%0A*Subtotal Total Price:* ₹${formatINR(subtotal)}%0A*Payment Option:* 0% No-Cost EMI / Cash on Delivery%0A%0APlease confirm my order & doorstep delivery!`;
+  const msg = `Hi Meet Ajay Deogirkar,%0A%0AI want to place an order from Croma - Nagpur (Tajshree Sai, Ajni Square):%0A${itemsText}%0A%0A*Subtotal Total Price:* ₹${formatINR(subtotal)}%0A*Payment Option:* 0% No-Cost EMI / Cash on Delivery%0A%0APlease confirm my order & doorstep delivery!`;
 
   window.open(`https://wa.me/918261853124?text=${msg}`, "_blank");
 }
@@ -918,6 +918,29 @@ function initScrollProgress() {
 // =============================================================================
 // 9. REALITY PHONE SOCIAL MEDIA VIDEO SIMULATOR CONTROLS
 // =============================================================================
+const SOCIAL_PLATFORM_LINKS = {
+  instagram: {
+    url: "https://www.instagram.com/p/DcGq1ezphrJ/?stkn=MXc5cWRwOGxibGJoaA==",
+    label: "Open Live on Instagram ↗",
+    icon: "fa-brands fa-instagram"
+  },
+  youtube: {
+    url: "https://youtube.com/shorts/r3f-e0WHNaA?si=IgM_mZPCQ7E-JKiC",
+    label: "Watch on YouTube Shorts ↗",
+    icon: "fa-brands fa-youtube"
+  },
+  facebook: {
+    url: "https://www.facebook.com/share/p/1FQSuJ1Q5z/",
+    label: "View Post on Facebook ↗",
+    icon: "fa-brands fa-facebook"
+  },
+  whatsapp: {
+    url: "https://wa.me/918261853124?text=Hi%20Meet,%20I%20saw%20your%20Live%20Social%20Simulator%20and%20want%20to%20reserve%20a%20smartphone",
+    label: "Chat on WhatsApp (+91 8261853124) ↗",
+    icon: "fa-brands fa-whatsapp"
+  }
+};
+
 function switchSocialPlatform(platformKey, videoSrc, videoTitle, badgeText, btnElement) {
   const views = {
     instagram: document.getElementById("view-instagram"),
@@ -942,6 +965,14 @@ function switchSocialPlatform(platformKey, videoSrc, videoTitle, badgeText, btnE
   const deckPlatform = document.getElementById("deck-platform-label");
   if (deckTitle) deckTitle.textContent = videoTitle;
   if (deckPlatform) deckPlatform.textContent = badgeText;
+
+  // Update active live link CTA button
+  const liveBtn = document.getElementById("deck-live-social-btn");
+  if (liveBtn && SOCIAL_PLATFORM_LINKS[platformKey]) {
+    const item = SOCIAL_PLATFORM_LINKS[platformKey];
+    liveBtn.href = item.url;
+    liveBtn.innerHTML = `<i class="${item.icon}"></i> ${item.label}`;
+  }
 
   // Switch video source
   const video = document.getElementById("reality-active-video");
@@ -1036,22 +1067,54 @@ function incrementReelLikes() {
   likesVal.textContent = (reelLikes / 1000).toFixed(1) + "K";
 }
 
-function copyMasterCoupon(code = "RAKHI5000") {
+function copyMasterCoupon(code = "CROMAWED") {
   navigator.clipboard.writeText(code).then(() => {
-    showToastNotification(`Coupon "${code}" copied! Extra savings unlocked 🎉`);
+    showToastNotification(`Coupon "${code}" copied! Exclusive Croma Nagpur weekly savings unlocked 🎉`);
   }).catch(() => {
     showToastNotification(`Use code: ${code}`);
   });
 }
 
 // =============================================================================
-// 10. FESTIVAL LIVE COUNTDOWN TIMER & SCROLL REVEAL EFFECTS
+// 10. DYNAMIC WEDNESDAY & SUNDAY WEEKLY LIVE COUNTDOWN TIMER
 // =============================================================================
 function initFestivalCountdown() {
-  let targetDate = new Date();
-  targetDate.setDate(targetDate.getDate() + 2);
-  targetDate.setHours(targetDate.getHours() + 14);
-  targetDate.setMinutes(targetDate.getMinutes() + 36);
+  function getNextOfferTargetDate() {
+    const now = new Date();
+    const currentDay = now.getDay(); // 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed, 4 = Thu, 5 = Fri, 6 = Sat
+    let target = new Date(now);
+
+    if (currentDay === 3) {
+      // It's Wednesday: count down to 10:00 PM tonight
+      target.setHours(22, 0, 0, 0);
+      if (now.getTime() > target.getTime()) {
+        // Wednesday ended, target next Sunday 10:00 AM
+        target.setDate(now.getDate() + 4);
+        target.setHours(10, 0, 0, 0);
+      }
+    } else if (currentDay === 0) {
+      // It's Sunday: count down to 10:00 PM tonight
+      target.setHours(22, 0, 0, 0);
+      if (now.getTime() > target.getTime()) {
+        // Sunday ended, target next Wednesday 10:00 AM
+        target.setDate(now.getDate() + 3);
+        target.setHours(10, 0, 0, 0);
+      }
+    } else if (currentDay < 3) {
+      // Monday (1) or Tuesday (2) -> Target Wednesday 10:00 AM
+      const daysUntilWed = 3 - currentDay;
+      target.setDate(now.getDate() + daysUntilWed);
+      target.setHours(10, 0, 0, 0);
+    } else {
+      // Thursday (4), Friday (5), Saturday (6) -> Target Sunday 10:00 AM
+      const daysUntilSun = 7 - currentDay;
+      target.setDate(now.getDate() + daysUntilSun);
+      target.setHours(10, 0, 0, 0);
+    }
+    return target;
+  }
+
+  let targetDate = getNextOfferTargetDate();
 
   const daysEl = document.getElementById("cnt-days");
   const hoursEl = document.getElementById("cnt-hours");
@@ -1060,9 +1123,12 @@ function initFestivalCountdown() {
 
   function updateClock() {
     const now = new Date().getTime();
-    const distance = targetDate - now;
+    let distance = targetDate - now;
 
-    if (distance <= 0) return;
+    if (distance <= 0) {
+      targetDate = getNextOfferTargetDate();
+      distance = targetDate - now;
+    }
 
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
     const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -1124,9 +1190,7 @@ function initNavScrollHighlight() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (typeof renderPhoneCatalog === "function") renderPhoneCatalog("all");
   initStatsObserver();
-  init3DPhoneStudio();
   initMobileNavigation();
   initScrollProgress();
   initFestivalCountdown();
