@@ -974,18 +974,61 @@ function switchSocialPlatform(platformKey, videoSrc, videoTitle, badgeText, btnE
     liveBtn.innerHTML = `<i class="${item.icon}"></i> ${item.label}`;
   }
 
-  // Switch video source
+  // Robust video playback with automatic multi-path fallbacks
+  playRealityVideoRobustly(videoSrc);
+}
+
+function playRealityVideoRobustly(videoSrc) {
   const video = document.getElementById("reality-active-video");
-  if (video && videoSrc) {
-    video.pause();
-    video.src = videoSrc;
+  if (!video || !videoSrc) return;
+
+  const base = videoSrc.replace(/^(videos\/|assets\/videos\/|\.\/)/, "");
+  const candidatePaths = [
+    videoSrc,
+    "videos/" + base,
+    base,
+    "assets/videos/" + base
+  ];
+  // Unique paths
+  const uniquePaths = [...new Set(candidatePaths)];
+
+  video.pause();
+  video.muted = true;
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+
+  let attempt = 0;
+  function tryNextSource() {
+    if (attempt >= uniquePaths.length) {
+      console.warn("Unable to play video across available paths:", uniquePaths);
+      return;
+    }
+    const currentPath = uniquePaths[attempt++];
+    video.src = currentPath;
     video.load();
-    video.play().catch(() => {});
+
+    const p = video.play();
+    if (p !== undefined) {
+      p.then(() => {
+        const icon = document.getElementById("reality-play-icon");
+        const text = document.getElementById("reality-play-text");
+        if (icon) icon.className = "fa-solid fa-pause";
+        if (text) text.textContent = "Pause";
+      }).catch(err => {
+        console.log("Retrying next candidate path due to autoplay/load policy:", err);
+      });
+    }
   }
+
+  video.onerror = () => {
+    tryNextSource();
+  };
+
+  tryNextSource();
 }
 
 function switchMainVideoTrack(videoSrc, title, platform, desc, btnElement) {
-  const video = document.getElementById("reality-active-video");
   const deckTitle = document.getElementById("deck-video-title");
   const deckPlatform = document.getElementById("deck-platform-label");
   const deckDesc = document.getElementById("deck-video-desc");
@@ -997,12 +1040,7 @@ function switchMainVideoTrack(videoSrc, title, platform, desc, btnElement) {
   if (deckPlatform) deckPlatform.textContent = platform;
   if (deckDesc) deckDesc.textContent = desc;
 
-  if (video) {
-    video.pause();
-    video.src = videoSrc;
-    video.load();
-    video.play().catch(() => {});
-  }
+  playRealityVideoRobustly(videoSrc);
 }
 
 function toggleRealityPhoneAudio() {
@@ -1036,15 +1074,45 @@ function toggleRealityPhonePlay() {
   if (!video) return;
 
   if (video.paused) {
-    video.play();
-    if (icon) icon.className = "fa-solid fa-pause";
-    if (text) text.textContent = "Pause";
+    video.play().then(() => {
+      if (icon) icon.className = "fa-solid fa-pause";
+      if (text) text.textContent = "Pause";
+      showToastNotification("Video playing ▶️");
+    }).catch(() => {
+      // If play failed, try next candidate
+      playRealityVideoRobustly(video.currentSrc || "videos/real-1.mp4");
+    });
   } else {
     video.pause();
     if (icon) icon.className = "fa-solid fa-play";
     if (text) text.textContent = "Play";
+    showToastNotification("Video paused ⏸️");
   }
 }
+
+// Ensure video play/pause event keeps button synchronized
+document.addEventListener("DOMContentLoaded", () => {
+  const v = document.getElementById("reality-active-video");
+  if (v) {
+    v.addEventListener("play", () => {
+      const icon = document.getElementById("reality-play-icon");
+      const text = document.getElementById("reality-play-text");
+      if (icon) icon.className = "fa-solid fa-pause";
+      if (text) text.textContent = "Pause";
+    });
+    v.addEventListener("pause", () => {
+      const icon = document.getElementById("reality-play-icon");
+      const text = document.getElementById("reality-play-text");
+      if (icon) icon.className = "fa-solid fa-play";
+      if (text) text.textContent = "Play";
+    });
+    // Ensure initial playback starts immediately
+    v.muted = true;
+    v.play().catch(() => {
+      playRealityVideoRobustly("videos/real-1.mp4");
+    });
+  }
+});
 
 let reelLikes = 48900;
 let isReelLiked = false;

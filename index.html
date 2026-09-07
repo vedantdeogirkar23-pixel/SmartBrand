@@ -221,16 +221,16 @@
 
       <!-- Platform Selection Tabs -->
       <div class="social-tabs-nav">
-        <button class="social-tab-btn tab-ig active" id="tab-btn-ig" onclick="switchSocialPlatform('instagram', 'real-1.mp4', 'Apple iPhone 16 Pro Max • Desert Titanium Unboxing ASMR', 'Instagram Reel (48.9K Likes)', this)">
+        <button class="social-tab-btn tab-ig active" id="tab-btn-ig" onclick="switchSocialPlatform('instagram', 'videos/real-1.mp4', 'Apple iPhone 16 Pro Max • Desert Titanium Unboxing ASMR', 'Instagram Reel (48.9K Likes)', this)">
           <i class="fa-brands fa-instagram"></i> <span>1. Instagram Reels (Viral ASMR)</span>
         </button>
-        <button class="social-tab-btn tab-yt" id="tab-btn-yt" onclick="switchSocialPlatform('youtube', 'real-4.mp4', '48MP Fusion Camera & 4K 120fps Dolby Studio Night Test', 'YouTube Short (124K Views)', this)">
+        <button class="social-tab-btn tab-yt" id="tab-btn-yt" onclick="switchSocialPlatform('youtube', 'videos/real-4.mp4', '48MP Fusion Camera & 4K 120fps Dolby Studio Night Test', 'YouTube Short (124K Views)', this)">
           <i class="fa-brands fa-youtube"></i> <span>2. YouTube Shorts (4K Camera)</span>
         </button>
-        <button class="social-tab-btn tab-fb" id="tab-btn-fb" onclick="switchSocialPlatform('facebook', 'real-2.mp4', 'Apple Intelligence & Siri Generative AI Showcase', 'Facebook Performance Ad (50% Off)', this)">
+        <button class="social-tab-btn tab-fb" id="tab-btn-fb" onclick="switchSocialPlatform('facebook', 'videos/real-2.mp4', 'Apple Intelligence & Siri Generative AI Showcase', 'Facebook Performance Ad (50% Off)', this)">
           <i class="fa-brands fa-facebook"></i> <span>3. Facebook Video Ad (Festival)</span>
         </button>
-        <button class="social-tab-btn tab-wa" id="tab-btn-wa" onclick="switchSocialPlatform('whatsapp', 'real-3.mp4', 'Croma Nagpur Flagship Store VIP Consultation', 'WhatsApp Direct (Meet Ajay Deogirkar)', this)">
+        <button class="social-tab-btn tab-wa" id="tab-btn-wa" onclick="switchSocialPlatform('whatsapp', 'videos/real-3.mp4', 'Croma Nagpur Flagship Store VIP Consultation', 'WhatsApp Direct (Meet Ajay Deogirkar)', this)">
           <i class="fa-brands fa-whatsapp"></i> <span>4. WhatsApp VIP Chat & Booking</span>
         </button>
       </div>
@@ -261,9 +261,12 @@
                 muted 
                 loop 
                 playsinline 
+                webkit-playsinline
                 poster="assets/phones/apple-iphone-16-pro-max.jpg"
               >
+                <source src="videos/real-1.mp4" type="video/mp4">
                 <source src="real-1.mp4" type="video/mp4">
+                <source src="assets/videos/real-1.mp4" type="video/mp4">
               </video>
 
               <!-- Dynamic Social Overlay Container -->
@@ -451,7 +454,7 @@
 
           <!-- Playlist Channels -->
           <div class="deck-playlist-grid" style="margin-top: 18px;">
-            <button class="playlist-chip-btn active" onclick="switchMainVideoTrack('real-1.mp4', 'iPhone 16 Pro Max • Desert Titanium Reveal ASMR', 'Instagram Reel (ASMR)', 'High-velocity reel showcasing Grade 5 Titanium microblasting and tactile Camera Control.', this)">
+            <button class="playlist-chip-btn active" onclick="switchMainVideoTrack('videos/real-1.mp4', 'iPhone 16 Pro Max • Desert Titanium Reveal ASMR', 'Instagram Reel (ASMR)', 'High-velocity reel showcasing Grade 5 Titanium microblasting and tactile Camera Control.', this)">
               <i class="fa-brands fa-instagram"></i>
               <div>
                 <strong>1. Desert Titanium ASMR</strong>
@@ -459,7 +462,7 @@
               </div>
             </button>
 
-            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('real-4.mp4', '48MP Fusion Camera & 4K 120fps Dolby Studio Test', 'YouTube Short (Camera)', 'Detailed dynamic range and night photography test demonstrating 5x optical zoom.', this)">
+            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('videos/real-4.mp4', '48MP Fusion Camera & 4K 120fps Dolby Studio Test', 'YouTube Short (Camera)', 'Detailed dynamic range and night photography test demonstrating 5x optical zoom.', this)">
               <i class="fa-brands fa-youtube"></i>
               <div>
                 <strong>2. 4K 120fps Camera Test</strong>
@@ -467,7 +470,7 @@
               </div>
             </button>
 
-            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('real-2.mp4', 'Apple Intelligence & Siri Generative AI Commercial', 'Meta Ad (AI Engine)', 'Performance ad demonstrating generative Siri, writing tools, and clean-up photo features.', this)">
+            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('videos/real-2.mp4', 'Apple Intelligence & Siri Generative AI Commercial', 'Meta Ad (AI Engine)', 'Performance ad demonstrating generative Siri, writing tools, and clean-up photo features.', this)">
               <i class="fa-brands fa-meta"></i>
               <div>
                 <strong>3. Generative AI Video</strong>
@@ -475,7 +478,7 @@
               </div>
             </button>
 
-            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('real-3.mp4', 'Croma Nagpur Flagship Store Showcase', 'Showroom Tour', 'Virtual tour of Croma Nagpur showroom at Tajshree Sai, Ajni Square, Wardha Road.', this)">
+            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('videos/real-3.mp4', 'Croma Nagpur Flagship Store Showcase', 'Showroom Tour', 'Virtual tour of Croma Nagpur showroom at Tajshree Sai, Ajni Square, Wardha Road.', this)">
               <i class="fa-solid fa-store"></i>
               <div>
                 <strong>4. Croma Nagpur Showroom</strong>
@@ -483,7 +486,7 @@
               </div>
             </button>
 
-            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('video-frame.mp4', 'A18 Pro Console Gaming & 60fps Ray Tracing', 'Gaming Ad (A18 Pro)', 'Hardware-accelerated ray tracing and console gaming performance test on A18 Pro silicon.', this)">
+            <button class="playlist-chip-btn" onclick="switchMainVideoTrack('videos/video-frame.mp4', 'A18 Pro Console Gaming & 60fps Ray Tracing', 'Gaming Ad (A18 Pro)', 'Hardware-accelerated ray tracing and console gaming performance test on A18 Pro silicon.', this)">
               <i class="fa-solid fa-gamepad"></i>
               <div>
                 <strong>5. A18 Pro Gaming Ad</strong>
